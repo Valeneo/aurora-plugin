@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+
+# local working notes (not published)
+STATE.md
+docs/DEBUG.md
+docs/debug/

@@ -1,0 +1,16 @@
+{
+ "resume": "ask",
+ "hwdec": true,
+ "extra": "",
+ "aspect": "",
+ "deinterlace": "off",
+ "brightness": 1.0,
+ "contrast": 1.0,
+ "saturation": 1.0,
+ "gamma": 1.0,
+ "hue": 0,
+ "device": "",
+ "stereo": 0,
+ "eq": -1,
+ "volume": 100
+}
