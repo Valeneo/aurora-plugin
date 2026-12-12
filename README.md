@@ -60,7 +60,16 @@ style of Apple TV and mpv/uosc, plus a library that understands messy folders.
 
 You need **VLC** (for libVLC), **ffmpeg** (for thumbnails) and **Python 3.10+**.
 
-### Linux
+### Debian / Ubuntu (apt)
+
+```sh
+sudo install -d /etc/apt/keyrings
+curl -fsSL https://repository.valeneo.space/valeneo.gpg | sudo tee /etc/apt/keyrings/valeneo.gpg >/dev/null
+echo "deb [signed-by=/etc/apt/keyrings/valeneo.gpg] https://repository.valeneo.space stable main" | sudo tee /etc/apt/sources.list.d/valeneo.list
+sudo apt update && sudo apt install aurora-plugin
+```
+
+### Linux, from source
 
 ```sh
 git clone https://github.com/Valeneo/aurora-plugin.git
