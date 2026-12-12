@@ -5,7 +5,7 @@ Thanks for helping. Aurora is small on purpose, so focused changes are easiest t
 ## Setup
 
 ```sh
-git clone https://github.com/Valeneo/aurora-player.git && cd aurora-player
+git clone https://github.com/Valeneo/aurora-plugin.git && cd aurora-plugin
 ./install.sh            # Linux; see the README for Windows and macOS
 .venv/bin/python tests/test_classify.py
 ```

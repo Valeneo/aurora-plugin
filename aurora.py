@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aurora Player: a dark, Apple TV-style front end on the VLC engine (libvlc)."""
+"""Aurora Plugin: a dark, Apple TV-style front end on the VLC engine (libvlc)."""
 import os, sys, time
 
 if sys.platform.startswith("linux"):

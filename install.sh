@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Aurora Player and makes it the app that opens video files (as "VLC media player").
+# Installs Aurora Plugin and makes it the app that opens video files (as "VLC media player").
 # Usage: ./install.sh            install / update
 #        ./install.sh --uninstall  remove launcher, desktop entry and mime defaults (keeps your library data)
 set -e

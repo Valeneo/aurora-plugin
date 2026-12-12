@@ -1,4 +1,4 @@
-<h1 align="center">Aurora Player</h1>
+<h1 align="center">Aurora Plugin</h1>
 
 <p align="center">
   A dark, quiet video player with a Netflix-style library, running on the VLC engine.<br>
@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Valeneo/aurora-player/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/Valeneo/aurora-player/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/Valeneo/aurora-plugin/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/Valeneo/aurora-plugin/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-blue">
   <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-informational">
   <img alt="engine" src="https://img.shields.io/badge/engine-libVLC%203-orange">
@@ -63,8 +63,8 @@ You need **VLC** (for libVLC), **ffmpeg** (for thumbnails) and **Python 3.10+**.
 ### Linux
 
 ```sh
-git clone https://github.com/Valeneo/aurora-player.git
-cd aurora-player
+git clone https://github.com/Valeneo/aurora-plugin.git
+cd aurora-plugin
 ./install.sh
 ```
 
@@ -80,8 +80,8 @@ Embedding uses the native handle on each platform (`set_hwnd` / `set_nsobject`),
 not tested yet. Reports and fixes are welcome.
 
 ```sh
-git clone https://github.com/Valeneo/aurora-player.git
-cd aurora-player
+git clone https://github.com/Valeneo/aurora-plugin.git
+cd aurora-plugin
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt      # macOS: .venv/bin/pip
 .venv/Scripts/python aurora.py                     # macOS: .venv/bin/python aurora.py
