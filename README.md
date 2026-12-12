@@ -35,13 +35,22 @@ style of Apple TV and mpv/uosc, plus a library that understands messy folders.
 <p align="center"><img src="docs/screenshots/show.png" alt="A show, split into seasons" width="860"></p>
 
 **Player**
+
+<p align="center"><img src="docs/screenshots/player.png" alt="Player with the audio, subtitle and speed menu" width="860"></p>
+
 - Video in the same window as the library. Esc takes you back.
 - Control bar that fades out while watching; seek, ±10 s, volume, audio and subtitle tracks, speed.
 - Resume: a banner at the top offers *Resume* or *Start over* (or set it to always / never resume).
+
+<p align="center"><img src="docs/screenshots/resume.png" alt="Resume banner" width="860"></p>
+
 - Continue watching, Up next for shows, watched marks.
 - GPU decoding on by default (VA-API on Linux; VLC's own choice on Windows and macOS).
 
 **Settings that VLC has**
+
+<p align="center"><img src="docs/screenshots/settings.png" alt="Settings dialog" width="640"></p>
+
 - Picture: brightness, contrast, saturation, gamma, hue, aspect ratio, deinterlacing.
 - Audio: output device, stereo mode, equalizer presets, audio delay.
 - Subtitles: external files, subtitle delay.

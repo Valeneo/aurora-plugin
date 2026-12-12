@@ -355,7 +355,7 @@ class Player(QWidget):
                         "QMenu::item{padding:6px 22px;border-radius:5px;}QMenu::item:selected{background:#48484a;}"
                         "QMenu::separator{height:1px;background:#3a3a3c;margin:5px 8px;}")
         def section(title, items, cur, setter):
-            m.addSection(title) if hasattr(m, "addSection") else None
+            h = m.addAction(title); h.setEnabled(False)
             for tid, name in items or []:
                 a = m.addAction(("✓  " if tid == cur else "     ") + (name.decode() if isinstance(name, bytes) else str(name)))
                 a.triggered.connect(lambda _=False, t=tid: setter(t))
