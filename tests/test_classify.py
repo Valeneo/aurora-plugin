@@ -41,9 +41,14 @@ def main():
     for rel, mb, want in CASES:
         path = os.path.join(root, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "wb") as f:
-            f.truncate(mb * 1024 * 1024)
-        got = classify(root, path)
+        open(path, "wb").close()  # empty file; the size is faked below (a real multi-GB file fills a Windows disk)
+        real_stat = os.stat
+        fake = os.stat_result((0o100644, 0, 0, 1, 0, 0, mb * 1024 * 1024, 0, 0, 0))
+        os.stat = lambda p, *a, **k: fake if p == path else real_stat(p, *a, **k)
+        try:
+            got = classify(root, path)
+        finally:
+            os.stat = real_stat
         miss = {k: (v, got.get(k)) for k, v in want.items() if got.get(k) != v}
         if miss:
             bad += 1
