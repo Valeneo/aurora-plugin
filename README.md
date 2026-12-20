@@ -69,6 +69,20 @@ echo "deb [signed-by=/etc/apt/keyrings/valeneo.gpg] https://repository.valeneo.s
 sudo apt update && sudo apt install aurora-plugin
 ```
 
+### Build requirements
+
+Everything Aurora needs besides Python packages is a system library or tool:
+
+| Need | Debian / Ubuntu | Fedora | Arch |
+| --- | --- | --- | --- |
+| VLC (libVLC 3) | `vlc` | `vlc` (RPM Fusion) | `vlc` |
+| ffmpeg + ffprobe | `ffmpeg` | `ffmpeg` | `ffmpeg` |
+| Python 3.10+ with venv | `python3 python3-venv` | `python3` | `python` |
+| Qt's xcb platform libs | `libxcb-cursor0` | `xcb-util-cursor` | `xcb-util-cursor` |
+
+The Python packages (`requirements.txt`: python-vlc, PyQt6, guessit) are installed into a private
+virtualenv by `./install.sh`, or by hand as shown below. No compiler is needed: all of them ship wheels.
+
 ### Linux, from source
 
 ```sh
@@ -157,6 +171,8 @@ your library folder (rename the title if you prefer) and what Aurora showed. The
 
 ## License
 
-[GPL-3.0](LICENSE). Aurora uses [libVLC](https://www.videolan.org/vlc/libvlc.html) through
+[GPL-3.0](LICENSE) (`GPL-3.0-only`, which is what PyQt6's license requires). Every source file carries an SPDX header.
+Dependencies, all installed separately and not bundled: PyQt6 (GPL-3.0), python-vlc (LGPL-2.1+), guessit (LGPL-3.0+),
+libVLC (LGPL-2.1+), ffmpeg (LGPL/GPL, depending on your build). Aurora uses [libVLC](https://www.videolan.org/vlc/libvlc.html) through
 [python-vlc](https://github.com/oaubert/python-vlc) and [PyQt6](https://www.riverbankcomputing.com/software/pyqt/).
 It is not affiliated with VideoLAN.

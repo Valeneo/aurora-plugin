@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Dhairya Katala. Aurora Plugin is free software under the GNU GPL v3; see LICENSE.
 """Aurora preferences + a settings dialog that exposes VLC's engine options."""
 import os, sys, json, shlex
 import vlc

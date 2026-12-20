@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Dhairya Katala. Aurora Plugin is free software under the GNU GPL v3; see LICENSE.
 """Aurora library: watched folders -> classified titles -> a Netflix-style browser (movies, shows, collections, clips, bonus)."""
 import os, re, json, math, hashlib, subprocess, threading, collections
 from PyQt6.QtCore import Qt, QThread, QTimer, pyqtSignal, QSize, QRectF, QUrl

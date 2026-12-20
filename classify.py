@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Dhairya Katala. Aurora Plugin is free software under the GNU GPL v3; see LICENSE.
 """Turn messy file paths into clean titles and a kind: movie / episode / extra / clip.
 
 Handles release-style names (guessit), numbered collection folders ("39. Title.mkv"),

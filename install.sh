@@ -23,6 +23,9 @@ sys.exit(0 if ctypes.util.find_library("vlc") else 1)
 PY
 command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { echo "ffmpeg/ffprobe not found. Install ffmpeg (sudo apt install ffmpeg)."; exit 1; }
 
+# Qt 6.5+ needs libxcb-cursor on X11/XWayland; warn early instead of a cryptic "could not load the Qt platform plugin xcb".
+ldconfig -p 2>/dev/null | grep -q 'libxcb-cursor' || echo "Warning: libxcb-cursor not found. If Aurora will not start, install it (Debian/Ubuntu: sudo apt install libxcb-cursor0; Fedora: sudo dnf install xcb-util-cursor; Arch: sudo pacman -S xcb-util-cursor)."
+
 # Use the system Python: Conda/Miniconda Pythons ship an older glib that stops VLC loading its codecs.
 PY=${PYTHON:-/usr/bin/python3}
 [ -x "$PY" ] || PY=$(command -v python3)

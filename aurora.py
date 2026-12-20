@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Dhairya Katala. Aurora Plugin is free software under the GNU GPL v3; see LICENSE.
 """Aurora Plugin: a dark, Apple TV-style front end on the VLC engine (libvlc)."""
 import os, sys, time
 
