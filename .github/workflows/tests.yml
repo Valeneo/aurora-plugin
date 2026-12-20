@@ -34,3 +34,31 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tests/test_classify.py
       - run: python tests/smoke.py
+  windows-install:
+    # Follows the README's Windows steps literally (fresh venv, pip install, launch), then checks the app stays alive.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: choco install vlc ffmpeg -y --no-progress
+      - name: README install steps
+        shell: bash
+        run: |
+          python -m venv .venv
+          .venv/Scripts/pip install -r requirements.txt
+      - name: Launch Aurora with a clip and confirm it stays up
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          ffmpeg -y -loglevel error -f lavfi -i testsrc=size=320x180:rate=25:duration=30 -f lavfi -i sine=frequency=440:duration=30 -shortest -pix_fmt yuv420p clip.mp4
+          .venv/Scripts/python - <<'PY'
+          import subprocess, sys, time
+          p = subprocess.Popen([".venv/Scripts/python", "aurora.py", "clip.mp4"])
+          time.sleep(15)
+          if p.poll() is not None:
+              sys.exit(f"Aurora exited early with code {p.returncode}")
+          p.kill(); print("Aurora launched and stayed up for 15 s")
+          PY
